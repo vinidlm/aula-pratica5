@@ -24,4 +24,4 @@ jobs:
         python-version: ${{ matrix.python-version }}
 
     - name: Executar os Testes Unitários
-      run: python -m unittest test_calculadora.py
+      run: python -m unittest teste_calculadora.py
