@@ -1,0 +1,27 @@
+name: Testes em Multiplos SOs e Versoes
+
+# Executa a cada commit feito no repositório
+on: [push]
+
+jobs:
+  test:
+    name: Test on ${{ matrix.os }} with Python ${{ matrix.python-version }}
+    # Aqui configuramos a matriz com os 3 SOs exigidos
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        # Aqui configuramos as 2 versões da linguagem exigidas
+        python-version: ['3.10', '3.11']
+
+    steps:
+    - name: Fazer o checkout do código
+      uses: actions/checkout@v4
+
+    - name: Configurar o Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Executar os Testes Unitários
+      run: python -m unittest test_calculadora.py
